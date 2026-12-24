@@ -34,10 +34,10 @@ card
   conditions[]    id, question, source
   rewards[]       id, categories[], rate, currency, channel (any | direct | portal),
                   exclusions[], cap { amount, period, group }?,
-                  activation { opensOn, deadline }?, when { conditionId: true | false }?,
-                  validFrom?, validUntil?, source
-  credits[]       id, title, amount, cadence, requiresEnrollment, categories[],
-                  validFrom?, validUntil?, source
+                  activation { opensOn?, deadline }?, when { conditionId: true | false }?,
+                  usOnly?, validFrom?, validUntil?, source
+  credits[]       id, title, amount?, cadence, requiresEnrollment, howTo, categories[],
+                  usOnly?, validFrom?, validUntil?, source
   benefits[]      id, kind (e.g. rental coverage), categories[], summary, source
 
 source            { url, checkedOn }   required on every term
@@ -46,6 +46,8 @@ cadence           monthly | quarterly | semiannual | annual | anniversary | once
 
 - Rotating categories are ordinary rewards with dates and an `activation` window. The window can open before the reward starts.
 - `conditions` are yes/no facts about the user that change a card's rates. The first is Prime membership for Prime Visa. Each rate that depends on one is its own reward with a `when`, so both the member and non-member rates are listed and sourced.
+- `usOnly` marks rates and credits that don't work abroad. A missing `opensOn` means activation opens when the reward starts.
+- A term we can't confirm is left out. If a card has no confirmed foreign fee, it ranks last when the user is abroad, with a hint saying why.
 - Expired terms get a `validUntil` date and stay in the file, so old ticks still make sense.
 - `source.url` must be on the issuer's official site. A test checks the domain against an allowlist.
 
