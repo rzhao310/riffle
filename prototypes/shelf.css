@@ -1,0 +1,57 @@
+.stage.shelf {
+  --bg: light-dark(#d5e0e4, #0c1114);
+  --ink: light-dark(#0e1a1f, #eaf1f4);
+  --label: light-dark(#fff, #1a2328);
+  --rail: light-dark(#b3c4ca, #27343a);
+  --focus: light-dark(#0e1a1f, #fff);
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+}
+.shelf-screen { width: 100%; max-width: 34rem; margin: 0 auto; padding-bottom: calc(var(--bottom) + 24px); }
+.shelf-screen header {
+  position: sticky; top: 0; z-index: 1; background: var(--bg);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: max(8px, env(safe-area-inset-top)) var(--right) 8px var(--left);
+}
+.shelf-screen h1 { font-size: 1.25rem; font-weight: 750; font-stretch: 88%; line-height: 1.15; }
+.shelf-screen header button {
+  flex: none; min-height: 44px; padding: 0 14px; border-radius: 6px; background: var(--label); font-weight: 650;
+}
+.shelf-screen header button[aria-checked='true'] { background: var(--ink); color: var(--bg); }
+.shelf-screen > ul > li {
+  margin: 0 max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left));
+  padding-top: 5px; border-top: 5px solid var(--rail);
+  scroll-margin-top: 80px;
+}
+.shelf-screen > ul > li > button {
+  width: 100%; min-height: 54px; padding: 7px 12px; background: var(--label); border-radius: 5px 5px 0 0;
+  display: grid; grid-template: 'buying price' auto 'use price' auto / 1fr auto; align-items: center;
+  column-gap: 12px;
+}
+.buying { grid-area: buying; font-size: 0.88rem; line-height: 1.2; }
+.use {
+  grid-area: use; display: flex; align-items: center; gap: 8px;
+  font-size: 1.22rem; line-height: 1.15; font-weight: 800; font-stretch: 82%;
+}
+.use::before { content: ''; flex: none; width: 0.62em; height: 0.62em; background: var(--card); border-radius: 2px; }
+.price {
+  grid-area: price; display: flex; flex-direction: column; align-items: flex-end;
+  font-size: 1.7rem; line-height: 0.95; font-weight: 850; font-stretch: 70%;
+  font-variant-numeric: tabular-nums;
+}
+.price small { font-size: 0.72rem; font-weight: 600; font-stretch: 100%; line-height: 1.1; }
+.shelf-screen > ul > li > button:active { opacity: 0.75; }
+
+[data-open='true'] > button, .details { background: #ffe11a !important; color: #111; --focus: #111; }
+[data-open='true'] > button:focus-visible { outline-offset: -5px; }
+[data-open='true'] .buying { font-size: 1.05rem; font-weight: 650; }
+[data-open='true'] .use { font-size: clamp(1.9rem, 9.4vw, 2.7rem); line-height: 1; margin-top: 6px; }
+[data-open='true'] .use::before { width: 0.55em; height: 0.55em; box-shadow: 0 0 0 3px #111; margin-left: 3px; }
+[data-open='true'] .price { font-size: 4.2rem; line-height: 0.82; }
+[data-open='true'] .price small { font-size: 0.95rem; margin-top: 6px; }
+.details {
+  padding: 4px 12px 14px; font-size: 0.98rem; line-height: 1.35; font-weight: 500;
+  transition: opacity 160ms ease;
+}
+@starting-style { .details { opacity: 0; } }
+.details p + p { margin-top: 3px; }
+.details ol { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; padding-top: 10px; border-top: 2px solid #111; }

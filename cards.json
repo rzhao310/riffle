@@ -4,6 +4,7 @@
       "id": "amex-gold",
       "issuer": "American Express",
       "name": "American Express Gold Card",
+      "shortName": "Amex Gold",
       "network": "amex",
       "fees": [
         {
@@ -228,6 +229,7 @@
       "id": "chase-sapphire-preferred",
       "issuer": "Chase",
       "name": "Chase Sapphire Preferred",
+      "shortName": "Sapphire Preferred",
       "network": "visa",
       "fees": [
         {
@@ -460,6 +462,7 @@
       "id": "chase-freedom-unlimited",
       "issuer": "Chase",
       "name": "Chase Freedom Unlimited",
+      "shortName": "Freedom Unlimited",
       "network": "visa",
       "fees": [
         {
@@ -567,6 +570,7 @@
       "id": "discover-it-cash-back",
       "issuer": "Discover",
       "name": "Discover it Cash Back",
+      "shortName": "Discover it",
       "network": "discover",
       "fees": [
         {
@@ -672,6 +676,7 @@
       "id": "prime-visa",
       "issuer": "Chase",
       "name": "Prime Visa",
+      "shortName": "Prime Visa",
       "network": "visa",
       "fees": [
         {

@@ -79,6 +79,8 @@ const cardSchema = z.strictObject({
   id,
   issuer: z.string().min(1),
   name: z.string().min(1),
+  /** What people call it. Shown large, so keep it to two short words. */
+  shortName: z.string().min(1).max(20),
   network: networkSchema,
   /** A fee we couldn't confirm is left out, not guessed. */
   fees: z.array(feeSchema),

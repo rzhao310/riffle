@@ -19,6 +19,7 @@ const card = (id: string, rewards: Reward[], extra: Partial<Card> = {}): Card =>
   id,
   issuer: 'Chase',
   name: id,
+  shortName: id,
   network: 'visa',
   fees: [{ id: `${id}-foreign`, kind: 'foreign', percent: 0, source }],
   conditions: [],
