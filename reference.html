@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which card?</title>
+<meta name="claude:search" content="A pocket credit card picker and perk reminder for Amex Gold, Sapphire Preferred, Freedom Unlimited, Discover it and Prime Visa. Tap a purchase type to see which card to use, tick off monthly credits, and add calendar reminders.">
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--ink:#14201c;--mute:#5a6963;--line:#d8dfdc;--acc:#0b6b52;--warn:#a64b00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--card:#18211e;--ink:#e9f0ed;--mute:#9aaba4;--line:#2b3833;--acc:#5fd0ae;--warn:#ffb066;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1513;--card:#18211e;--ink:#e9f0ed;--mute:#9aaba4;--line:#2b3833;--acc:#5fd0ae;--warn:#ffb066;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:4px 0 12px}h2{font-size:1rem;margin:20px 0 8px}p{margin:6px 0}a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+nav{display:flex;gap:6px;margin-bottom:14px}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+nav button{flex:1}button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+#answer{border:2px solid var(--acc)}#answer strong{font-size:1.4rem;display:block}
+.sub{color:var(--mute);font-size:.9rem}.soon{color:var(--warn);font-weight:600}
+label.row{display:flex;gap:10px;align-items:flex-start;cursor:pointer}label.row input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+</style>
+<h1>Which card?</h1>
+<nav>
+<button data-tab="pick" aria-pressed="true">Pick a card</button>
+<button data-tab="perks" aria-pressed="false">Reminders</button>
+<button data-tab="tips" aria-pressed="false">Cards &amp; tips</button>
+</nav>
+<section id="pick">
+<div class="box" id="answer" aria-live="polite"></div>
+<p class="sub">What are you buying?</p>
+<div id="cats"></div>
+</section>
+<section id="perks" hidden></section>
+<section id="tips" hidden>
+<h2>Your cards</h2>
+<div class="box"><b>Amex Gold</b> · $325/yr<p class="sub">4x restaurants (up to $50k/yr) and U.S. supermarkets (up to $25k/yr). 3x flights booked direct or through Amex Travel. No foreign fee.</p></div>
+<div class="box"><b>Chase Sapphire Preferred (CSP)</b> · $95/yr<p class="sub">5x Chase Travel and Lyft. 3x dining, gas, EV charging, streaming, online groceries. 2x other travel. Trip and rental car protections. No foreign fee.</p></div>
+<div class="box"><b>Chase Freedom Unlimited</b> · $0<p class="sub">5% Chase Travel, 3% dining and drugstores, 1.5% everything else. Charges a foreign transaction fee.</p></div>
+<div class="box"><b>Discover it</b> · $0<p class="sub">5% on rotating categories, up to $1,500 a quarter, only after you activate. 1% elsewhere.</p></div>
+<div class="box"><b>Prime Visa</b> · $0 with Prime<p class="sub">5% Amazon, Whole Foods and Chase Travel. 2% restaurants, gas and transit. 1% elsewhere.</p></div>
+<h2>Efficiency boosters</h2>
+<div class="box">Turn on autopay for the full statement balance on all five. Interest wipes out any rewards.</div>
+<div class="box">Move Freedom Unlimited points to the CSP account. They can then go to travel partners.</div>
+<div class="box">Add Amex Gold to Uber and select it to pay, so the monthly Uber Cash applies.</div>
+<div class="box">Check Amex Offers, Chase Offers and Discover deals before a big purchase.</div>
+<div class="box">Keep reported balances low compared with your limits. It helps your credit score.</div>
+<div class="box">Don't buy something only to use a credit. A $10 credit on a $25 meal you didn't want costs you $15.</div>
+<p class="sub">Terms checked December 24, 2026. Issuers change them, so confirm in each app. "Best" assumes a point is worth about 1¢ or more. Store category codes can differ from what you'd expect.</p>
+</section>
+<script>
+const now=new Date(),y=now.getFullYear(),m=now.getMonth(),today=new Date(y,m,now.getDate());
+const between=(a,b)=>today>=new Date(a+"T00:00")&&today<=new Date(b+"T00:00");
+const q4=between("2026-10-01","2026-12-31"),q1=between("2027-01-01","2027-03-31");
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const AG="Amex Gold",CSP="Sapphire Preferred",CFU="Freedom Unlimited",D="Discover it",P="Prime Visa";
+const cats=[
+["Groceries (supermarket)",q1?[D,"5% until March 31 if activated, up to $1,500 for the quarter.","After the cap: Amex Gold (4x)."]:[AG,"4x at U.S. supermarkets.","Superstores and warehouse clubs don't count."]],
+["Walmart / Target",[CFU,"1.5%. These usually don't count as groceries on your other cards.","Order online from Walmart or Target? Still use this."]],
+["Costco (in store)",[CFU,"1.5%. Costco warehouses only take Visa.","Prime Visa also works, at 1%."]],
+["Online grocery",[AG,"4x when it codes as a U.S. supermarket.","Delivery apps may not. Then use Sapphire Preferred (3x)."]],
+["Restaurants",q4?[AG,"4x, including takeout and delivery.","If you activated Discover this quarter, use it for 5% until Dec 31."]:[AG,"4x, including takeout and delivery.","Backup: Sapphire Preferred (3x)."]],
+["Amazon / Whole Foods",[P,"5% with Prime.",q1?"Discover also pays 5% at supermarkets this quarter, but Prime has no quarterly cap.":"No quarterly cap."]],
+["Gas / EV charging",[CSP,"3x.","Backup: Prime Visa (2%)."]],
+["Flights",[AG,"3x booked direct with the airline.","Want trip protection? Sapphire Preferred (2x direct, 5x in Chase Travel)."]],
+["Hotels",[CSP,"5x in Chase Travel, 2x booked direct.","A prepaid Chase Travel stay can use the $100 hotel credit."]],
+["Rental car",[CSP,"2x direct, 5x in Chase Travel, with rental coverage.","Decline the counter's damage waiver only after reading the benefit guide."]],
+["Lyft",[CSP,"5x through September 2027.",""]],
+["Uber / Uber Eats",[AG,"Gets your $10 monthly Uber Cash.",'After it\'s used: Sapphire Preferred for rides (2x). Amex Gold still fine for Eats (4x if coded as dining).']],
+["Transit",[CSP,"2x.","Prime Visa also pays 2%."]],
+["Streaming",[CSP,"3x on major services.",""]],
+["Drugstore",[CFU,"3%.",""]],
+["Utilities",q4?[D,"5% until Dec 31, only if activated.","Otherwise Freedom Unlimited (1.5%). Watch for card fees."]:[CFU,"1.5%.","Skip the card if the biller charges a fee."]],
+["Movies / events",q4?[D,"5% until Dec 31, only if activated.","Otherwise Freedom Unlimited (1.5%)."]:[CFU,"1.5%.",""]],
+["Home improvement / department store",q1?[D,"5% until March 31 if activated.","After the $1,500 cap: Freedom Unlimited."]:[CFU,"1.5%.",""]],
+["Abroad",[CSP,"No foreign fee; 3x dining, 2x travel.","Amex Gold for restaurants (4x). Avoid Freedom Unlimited."]],
+["Everything else",[CFU,"1.5% on anything.",""]]];
+const $=i=>document.getElementById(i);
+function show(i){const[n,[c,why,alt]]=cats[i];$("answer").innerHTML=`<span class="sub">${n}</span><strong>${c}</strong><p>${why}</p><p class="sub">${alt}</p>`;
+[...$("cats").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));set("wc-cat",i)}
+cats.forEach((c,i)=>{const b=document.createElement("button");b.textContent=c[0];b.onclick=()=>{show(i);scrollTo({top:0})};$("cats").append(b)});
+show(Math.min(+get("wc-cat")||0,cats.length-1));
+
+const eom=new Date(y,m+1,0),half=new Date(y,m<6?5:11,m<6?30:31),days=d=>Math.round((d-today)/864e5);
+const left=d=>{const n=days(d);return`<span class="${n<=7?"soon":"sub"}">${n===0?"Ends today":n+" days left"}</span>`};
+const mk=`${y}-${m}`,hk=`${y}-h${m<6?1:2}`;
+const items=[
+["dining",mk,"$10 dining (Amex Gold)","Grubhub, Five Guys, Cheesecake Factory, Buffalo Wild Wings, Wonder. Enroll first.",eom],
+["uber",mk,"$10 Uber Cash (Amex Gold)","Rides or Eats in the U.S.",eom],
+["dunkin",mk,"$7 Dunkin' (Amex Gold)","Enroll first.",eom],
+["dash",mk,"$10 off DoorDash grocery or essentials (CSP)","Activate DashPass through your Chase card first.",eom],
+["resy",hk,"$50 Resy (Amex Gold)","U.S. Resy restaurants. Enroll first.",half]];
+if(q1)items.push(["disc","2027q1","Activate Discover 5%","Groceries, home improvement, department stores.",new Date(2027,2,31)]);
+if(q4)items.push(["disc1","2027q1","Activate Discover Q1 2027 5%","Groceries, home improvement, department stores.",new Date(2026,11,31)],["atv","once","Activate free Apple TV (CSP)","One year free if activated by December 31, 2026.",new Date(2026,11,31)]);
+const next=day=>{const d=new Date(y,m,day);if(d<today)d.setMonth(m+1);return d};
+const ymd=d=>""+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+const cal=(t,start,rule,details)=>{const e=new Date(start);e.setDate(e.getDate()+1);return"https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:t,dates:ymd(start)+"/"+ymd(e),recur:"RRULE:"+rule,details})};
+const nextIn=(months,day)=>{for(let i=0;i<14;i++){const d=new Date(y,m+i,day);if(months.includes(d.getMonth()+1)&&d>=today)return d}};
+function perks(){
+$("perks").innerHTML="<p class='sub'>Tick what you've used or done. Ticks reset each period and are saved in this browser only.</p>"+
+items.map(([id,per,t,d,end])=>{const done=get(`wc-${id}-${per}`)==="1";return`<div class="box"><label class="row"><input type="checkbox" id="${id}" data-k="wc-${id}-${per}" ${done?"checked":""}><span><b>${t}</b><br><span class="sub">${d}</span><br>${done?'<span class="sub">Done</span>':left(end)}</span></label></div>`}).join("")+
+`<div class="box"><b>$100 Chase Travel hotel credit (CSP)</b><p class="sub">Once per card anniversary year, on a prepaid stay. Your approval month: <select id="ann"><option value="">Choose</option>${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].map((n,i)=>`<option value="${i+1}">${n}</option>`).join("")}</select></p><p id="annlink"></p></div>
+<h2>Get actual reminders</h2><p class="sub">This page can't notify you. These open a repeating event in Google Calendar for you to save.</p>
+<div class="box"><a target="_blank" rel="noopener" href="${cal("Use card credits: dining, Uber, Dunkin, DoorDash",next(24),"FREQ=MONTHLY;BYMONTHDAY=24","Amex Gold $10 dining, $10 Uber, $7 Dunkin. CSP $10 DoorDash.")}">Monthly credits, on the 24th</a></div>
+<div class="box"><a target="_blank" rel="noopener" href="${cal("Use $50 Resy credit",nextIn([6,12],10),"FREQ=YEARLY;BYMONTH=6,12;BYMONTHDAY=10","Amex Gold, resets Jan 1 and Jul 1.")}">Resy credit, June 10 and December 10</a></div>
+<div class="box"><a target="_blank" rel="noopener" href="${cal("Activate Discover 5% categories",nextIn([3,6,9,12],2),"FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=2","Activate next quarter's categories.")}">Discover activation, each quarter</a></div>`;
+const a=$("ann");a.value=get("wc-ann")||"";const link=()=>{$("annlink").innerHTML=a.value?`<a target="_blank" rel="noopener" href="${cal("Use CSP $100 hotel credit",nextIn([(+a.value+9)%12+1],1),"FREQ=YEARLY","Book a prepaid Chase Travel hotel before your card anniversary.")}">Remind me two months before it resets</a>`:""};
+a.onchange=()=>{set("wc-ann",a.value);link()};link();
+$("perks").querySelectorAll("[data-k]").forEach(c=>c.onchange=()=>{set(c.dataset.k,c.checked?"1":"0");perks()})}
+perks();
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>document.querySelectorAll("nav button").forEach(o=>{o.setAttribute("aria-pressed",o===b);$(o.dataset.tab).hidden=o!==b}));
+</script>
+</main>
+</body>
+</html>
