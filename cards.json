@@ -1,0 +1,828 @@
+{
+  "cards": [
+    {
+      "id": "amex-gold",
+      "issuer": "American Express",
+      "name": "American Express Gold Card",
+      "network": "amex",
+      "fees": [
+        {
+          "id": "amex-gold-annual-fee",
+          "kind": "annual",
+          "amountCents": 32500,
+          "source": {
+            "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "amex-gold-foreign-fee",
+          "kind": "foreign",
+          "percent": 0,
+          "source": {
+            "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ],
+      "conditions": [],
+      "rewards": [
+        {
+          "id": "amex-gold-restaurants",
+          "categories": [
+            "restaurants"
+          ],
+          "rate": 4,
+          "currency": "membership-rewards",
+          "channel": "any",
+          "exclusions": [],
+          "cap": {
+            "amountCents": 5000000,
+            "period": "annual",
+            "group": "amex-gold-restaurants-cap"
+          },
+          "source": {
+            "url": "https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "amex-gold-supermarkets",
+          "categories": [
+            "groceries",
+            "online-grocery",
+            "whole-foods"
+          ],
+          "rate": 4,
+          "currency": "membership-rewards",
+          "channel": "any",
+          "exclusions": [
+            "Superstores",
+            "Convenience stores",
+            "Warehouse clubs",
+            "Meal-kit delivery services"
+          ],
+          "usOnly": true,
+          "cap": {
+            "amountCents": 2500000,
+            "period": "annual",
+            "group": "amex-gold-supermarkets-cap"
+          },
+          "source": {
+            "url": "https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "amex-gold-flights",
+          "categories": [
+            "flights"
+          ],
+          "rate": 3,
+          "currency": "membership-rewards",
+          "channel": "any",
+          "exclusions": [],
+          "source": {
+            "url": "https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "amex-gold-hotels-portal",
+          "categories": [
+            "hotels"
+          ],
+          "rate": 5,
+          "currency": "membership-rewards",
+          "channel": "portal",
+          "exclusions": [
+            "Stays that aren't prepaid"
+          ],
+          "source": {
+            "url": "https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "amex-gold-rental-cars-portal",
+          "categories": [
+            "rental-cars"
+          ],
+          "rate": 2,
+          "currency": "membership-rewards",
+          "channel": "portal",
+          "exclusions": [
+            "Rentals that aren't prepaid"
+          ],
+          "source": {
+            "url": "https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "amex-gold-base",
+          "categories": [
+            "*"
+          ],
+          "rate": 1,
+          "currency": "membership-rewards",
+          "channel": "any",
+          "exclusions": [],
+          "source": {
+            "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ],
+      "credits": [
+        {
+          "id": "amex-gold-dining-credit",
+          "title": "Dining credit",
+          "cadence": "monthly",
+          "requiresEnrollment": true,
+          "categories": [
+            "restaurants"
+          ],
+          "howTo": "Enroll, then pay with this card at Grubhub, Buffalo Wild Wings, Five Guys, The Cheesecake Factory or Wonder.",
+          "source": {
+            "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+            "checkedOn": "2026-12-24"
+          },
+          "amountCents": 1000
+        },
+        {
+          "id": "amex-gold-uber-cash",
+          "title": "Uber Cash",
+          "cadence": "monthly",
+          "requiresEnrollment": true,
+          "categories": [
+            "uber"
+          ],
+          "howTo": "Add this card to your Uber account, then pay with an Amex card for rides or orders.",
+          "usOnly": true,
+          "source": {
+            "url": "https://global.americanexpress.com/card-benefits/detail/uber-cash/gold",
+            "checkedOn": "2026-12-24"
+          },
+          "amountCents": 1000
+        },
+        {
+          "id": "amex-gold-dunkin-credit",
+          "title": "Dunkin' credit",
+          "cadence": "monthly",
+          "requiresEnrollment": true,
+          "categories": [],
+          "howTo": "Enroll, then pay with this card at U.S. Dunkin' locations.",
+          "usOnly": true,
+          "source": {
+            "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+            "checkedOn": "2026-12-24"
+          },
+          "amountCents": 700
+        },
+        {
+          "id": "amex-gold-resy-credit",
+          "title": "Resy credit",
+          "cadence": "semiannual",
+          "requiresEnrollment": true,
+          "categories": [
+            "restaurants"
+          ],
+          "howTo": "Enroll, then pay with this card at a qualifying U.S. Resy restaurant.",
+          "usOnly": true,
+          "source": {
+            "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+            "checkedOn": "2026-12-24"
+          },
+          "amountCents": 5000
+        }
+      ],
+      "benefits": [
+        {
+          "id": "amex-gold-rental-coverage",
+          "kind": "rental-coverage",
+          "categories": [
+            "rental-cars"
+          ],
+          "summary": "Secondary cover for rental damage or theft when you pay with this card and decline the rental company's waiver. Exclusions apply.",
+          "source": {
+            "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "amex-gold-trip-delay",
+          "kind": "trip-protection",
+          "categories": [
+            "flights"
+          ],
+          "summary": "Trip delay cover on round trips paid for entirely with this card. Limits apply.",
+          "source": {
+            "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chase-sapphire-preferred",
+      "issuer": "Chase",
+      "name": "Chase Sapphire Preferred",
+      "network": "visa",
+      "fees": [
+        {
+          "id": "chase-sapphire-preferred-annual-fee",
+          "kind": "annual",
+          "amountCents": 9500,
+          "source": {
+            "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65222.html",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-sapphire-preferred-foreign-fee",
+          "kind": "foreign",
+          "percent": 0,
+          "source": {
+            "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65222.html",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ],
+      "conditions": [],
+      "rewards": [
+        {
+          "id": "chase-sapphire-preferred-portal",
+          "categories": [
+            "flights",
+            "hotels",
+            "rental-cars"
+          ],
+          "rate": 5,
+          "currency": "ultimate-rewards",
+          "channel": "portal",
+          "exclusions": [
+            "The part of a hotel stay covered by the hotel credit"
+          ],
+          "source": {
+            "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-sapphire-preferred-lyft",
+          "categories": [
+            "lyft"
+          ],
+          "rate": 5,
+          "currency": "ultimate-rewards",
+          "channel": "any",
+          "exclusions": [
+            "Gift cards",
+            "Car rentals"
+          ],
+          "validUntil": "2027-09-30",
+          "source": {
+            "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-sapphire-preferred-dining",
+          "categories": [
+            "restaurants"
+          ],
+          "rate": 3,
+          "currency": "ultimate-rewards",
+          "channel": "any",
+          "exclusions": [],
+          "source": {
+            "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-sapphire-preferred-gas-ev",
+          "categories": [
+            "gas",
+            "ev-charging"
+          ],
+          "rate": 3,
+          "currency": "ultimate-rewards",
+          "channel": "any",
+          "exclusions": [],
+          "source": {
+            "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-sapphire-preferred-streaming",
+          "categories": [
+            "streaming"
+          ],
+          "rate": 3,
+          "currency": "ultimate-rewards",
+          "channel": "any",
+          "exclusions": [
+            "Services not on Chase's list"
+          ],
+          "source": {
+            "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-sapphire-preferred-online-grocery",
+          "categories": [
+            "online-grocery"
+          ],
+          "rate": 3,
+          "currency": "ultimate-rewards",
+          "channel": "any",
+          "exclusions": [
+            "Target",
+            "Walmart",
+            "Wholesale clubs"
+          ],
+          "source": {
+            "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-sapphire-preferred-travel",
+          "categories": [
+            "flights",
+            "hotels",
+            "rental-cars",
+            "transit"
+          ],
+          "rate": 2,
+          "currency": "ultimate-rewards",
+          "channel": "any",
+          "exclusions": [],
+          "source": {
+            "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-sapphire-preferred-base",
+          "categories": [
+            "*"
+          ],
+          "rate": 1,
+          "currency": "ultimate-rewards",
+          "channel": "any",
+          "exclusions": [],
+          "source": {
+            "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ],
+      "credits": [
+        {
+          "id": "chase-sapphire-preferred-hotel-credit",
+          "title": "Chase Travel hotel credit",
+          "cadence": "anniversary",
+          "requiresEnrollment": false,
+          "categories": [
+            "hotels"
+          ],
+          "howTo": "Pay for a hotel stay through Chase Travel with this card.",
+          "source": {
+            "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+            "checkedOn": "2026-12-24"
+          },
+          "amountCents": 10000
+        },
+        {
+          "id": "chase-sapphire-preferred-doordash-credit",
+          "title": "DoorDash non-restaurant order",
+          "cadence": "monthly",
+          "requiresEnrollment": true,
+          "categories": [
+            "online-grocery"
+          ],
+          "howTo": "Activate DashPass with this card, then choose the discount at checkout. One order a month.",
+          "usOnly": true,
+          "source": {
+            "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+            "checkedOn": "2026-12-24"
+          },
+          "amountCents": 1000
+        },
+        {
+          "id": "chase-sapphire-preferred-apple-tv",
+          "title": "One year of Apple TV",
+          "cadence": "once",
+          "requiresEnrollment": false,
+          "categories": [],
+          "howTo": "Activate under Benefits & Rewards on chase.com or in the Chase app.",
+          "validUntil": "2026-12-31",
+          "source": {
+            "url": "https://media.chase.com/news/Meet-the-New-Chase-Sapphire-Preferred",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ],
+      "benefits": [
+        {
+          "id": "chase-sapphire-preferred-rental-coverage",
+          "kind": "rental-coverage",
+          "categories": [
+            "rental-cars"
+          ],
+          "summary": "Primary cover for rental theft and collision damage when you pay with this card and decline the rental company's insurance. Limits apply.",
+          "source": {
+            "url": "https://www.chase.com/sapphire-cards/personal/preferred",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-sapphire-preferred-trip-protection",
+          "kind": "trip-protection",
+          "categories": [
+            "flights",
+            "hotels"
+          ],
+          "summary": "Trip cancellation, interruption and delay cover. Limits apply.",
+          "source": {
+            "url": "https://www.chase.com/sapphire-cards/personal/preferred",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chase-freedom-unlimited",
+      "issuer": "Chase",
+      "name": "Chase Freedom Unlimited",
+      "network": "visa",
+      "fees": [
+        {
+          "id": "chase-freedom-unlimited-annual-fee",
+          "kind": "annual",
+          "amountCents": 0,
+          "source": {
+            "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61498.html",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-freedom-unlimited-foreign-fee",
+          "kind": "foreign",
+          "percent": 3,
+          "source": {
+            "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61498.html",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ],
+      "conditions": [],
+      "rewards": [
+        {
+          "id": "chase-freedom-unlimited-portal",
+          "categories": [
+            "flights",
+            "hotels",
+            "rental-cars"
+          ],
+          "rate": 5,
+          "currency": "cash",
+          "channel": "portal",
+          "exclusions": [],
+          "source": {
+            "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-freedom-unlimited-dining",
+          "categories": [
+            "restaurants"
+          ],
+          "rate": 3,
+          "currency": "cash",
+          "channel": "any",
+          "exclusions": [],
+          "source": {
+            "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-freedom-unlimited-drugstores",
+          "categories": [
+            "drugstores"
+          ],
+          "rate": 3,
+          "currency": "cash",
+          "channel": "any",
+          "exclusions": [],
+          "source": {
+            "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-freedom-unlimited-lyft",
+          "categories": [
+            "lyft"
+          ],
+          "rate": 2,
+          "currency": "cash",
+          "channel": "any",
+          "exclusions": [
+            "Gift cards",
+            "Car rentals"
+          ],
+          "validUntil": "2027-09-30",
+          "source": {
+            "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "chase-freedom-unlimited-base",
+          "categories": [
+            "*"
+          ],
+          "rate": 1.5,
+          "currency": "cash",
+          "channel": "any",
+          "exclusions": [],
+          "source": {
+            "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ],
+      "credits": [],
+      "benefits": []
+    },
+    {
+      "id": "discover-it-cash-back",
+      "issuer": "Discover",
+      "name": "Discover it Cash Back",
+      "network": "discover",
+      "fees": [
+        {
+          "id": "discover-it-cash-back-annual-fee",
+          "kind": "annual",
+          "amountCents": 0,
+          "source": {
+            "url": "https://www.discover.com/credit-cards/cash-back/it-card/",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ],
+      "conditions": [],
+      "rewards": [
+        {
+          "id": "discover-it-cash-back-2026-q4",
+          "categories": [
+            "restaurants",
+            "entertainment",
+            "utilities"
+          ],
+          "rate": 5,
+          "currency": "cash",
+          "channel": "any",
+          "exclusions": [
+            "Streaming subscriptions",
+            "Restaurants inside hotels or stores may not count",
+            "Phone or internet bills paid in a physical store"
+          ],
+          "usOnly": true,
+          "cap": {
+            "amountCents": 150000,
+            "period": "quarterly",
+            "group": "discover-it-cash-back-quarterly-cap"
+          },
+          "activation": {
+            "deadline": "2026-12-31"
+          },
+          "validFrom": "2026-10-01",
+          "validUntil": "2026-12-31",
+          "source": {
+            "url": "https://www.discover.com/credit-cards/cash-back/cashback-calendar.html",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "discover-it-cash-back-2027-q1",
+          "categories": [
+            "groceries",
+            "online-grocery",
+            "whole-foods",
+            "home-improvement",
+            "department-stores"
+          ],
+          "rate": 5,
+          "currency": "cash",
+          "channel": "any",
+          "exclusions": [
+            "Walmart",
+            "Target",
+            "Wholesale clubs, convenience stores and discount stores may not count"
+          ],
+          "usOnly": true,
+          "cap": {
+            "amountCents": 150000,
+            "period": "quarterly",
+            "group": "discover-it-cash-back-quarterly-cap"
+          },
+          "activation": {
+            "opensOn": "2026-12-01",
+            "deadline": "2027-03-31",
+            "source": {
+              "url": "https://www.capitalone.com/about/newsroom/discover-reveals-5-percent-cash-back-categories-for-q1-2027/",
+              "checkedOn": "2026-12-24"
+            }
+          },
+          "validFrom": "2027-01-01",
+          "validUntil": "2027-03-31",
+          "source": {
+            "url": "https://www.discover.com/credit-cards/cash-back/cashback-calendar.html",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "discover-it-cash-back-base",
+          "categories": [
+            "*"
+          ],
+          "rate": 1,
+          "currency": "cash",
+          "channel": "any",
+          "exclusions": [],
+          "source": {
+            "url": "https://www.discover.com/credit-cards/cash-back/it-card/",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ],
+      "credits": [],
+      "benefits": []
+    },
+    {
+      "id": "prime-visa",
+      "issuer": "Chase",
+      "name": "Prime Visa",
+      "network": "visa",
+      "fees": [
+        {
+          "id": "prime-visa-annual-fee",
+          "kind": "annual",
+          "amountCents": 0,
+          "source": {
+            "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC59341.html",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "prime-visa-foreign-fee",
+          "kind": "foreign",
+          "percent": 0,
+          "source": {
+            "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC59341.html",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "id": "prime_member",
+          "question": "Do you have an eligible Amazon Prime membership linked to this card?",
+          "source": {
+            "url": "https://asset.chase.com/content/dam/card/rulesregulations/en/RPA0441_0510_Web.pdf",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "prime-visa-amazon-member",
+          "categories": [
+            "amazon",
+            "whole-foods"
+          ],
+          "rate": 5,
+          "currency": "cash",
+          "channel": "any",
+          "exclusions": [
+            "Third-party sellers using Amazon Pay",
+            "Amazon sites outside the U.S.",
+            "Whole Foods orders through third-party sites such as Instacart"
+          ],
+          "usOnly": true,
+          "when": {
+            "prime_member": true
+          },
+          "source": {
+            "url": "https://asset.chase.com/content/dam/card/rulesregulations/en/RPA0441_0510_Web.pdf",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "prime-visa-amazon-non-member",
+          "categories": [
+            "amazon",
+            "whole-foods"
+          ],
+          "rate": 3,
+          "currency": "cash",
+          "channel": "any",
+          "exclusions": [
+            "Third-party sellers using Amazon Pay",
+            "Amazon sites outside the U.S.",
+            "Whole Foods orders through third-party sites such as Instacart"
+          ],
+          "usOnly": true,
+          "when": {
+            "prime_member": false
+          },
+          "source": {
+            "url": "https://asset.chase.com/content/dam/card/rulesregulations/en/RPA0441_0510_Web.pdf",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "prime-visa-portal-member",
+          "categories": [
+            "flights",
+            "hotels",
+            "rental-cars"
+          ],
+          "rate": 5,
+          "currency": "cash",
+          "channel": "portal",
+          "exclusions": [],
+          "when": {
+            "prime_member": true
+          },
+          "source": {
+            "url": "https://asset.chase.com/content/dam/card/rulesregulations/en/RPA0441_0510_Web.pdf",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "prime-visa-portal-non-member",
+          "categories": [
+            "flights",
+            "hotels",
+            "rental-cars"
+          ],
+          "rate": 3,
+          "currency": "cash",
+          "channel": "portal",
+          "exclusions": [],
+          "when": {
+            "prime_member": false
+          },
+          "source": {
+            "url": "https://asset.chase.com/content/dam/card/rulesregulations/en/RPA0441_0510_Web.pdf",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "prime-visa-everyday",
+          "categories": [
+            "restaurants",
+            "gas",
+            "transit",
+            "uber",
+            "lyft"
+          ],
+          "rate": 2,
+          "currency": "cash",
+          "channel": "any",
+          "exclusions": [],
+          "source": {
+            "url": "https://asset.chase.com/content/dam/card/rulesregulations/en/RPA0441_0510_Web.pdf",
+            "checkedOn": "2026-12-24"
+          }
+        },
+        {
+          "id": "prime-visa-base",
+          "categories": [
+            "*"
+          ],
+          "rate": 1,
+          "currency": "cash",
+          "channel": "any",
+          "exclusions": [],
+          "source": {
+            "url": "https://asset.chase.com/content/dam/card/rulesregulations/en/RPA0441_0510_Web.pdf",
+            "checkedOn": "2026-12-24"
+          }
+        }
+      ],
+      "credits": [],
+      "benefits": []
+    }
+  ]
+}

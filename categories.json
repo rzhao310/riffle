@@ -1,0 +1,101 @@
+{
+  "categories": [
+    {
+      "id": "restaurants",
+      "label": "Restaurants"
+    },
+    {
+      "id": "groceries",
+      "label": "Groceries (supermarket)"
+    },
+    {
+      "id": "online-grocery",
+      "label": "Online grocery"
+    },
+    {
+      "id": "whole-foods",
+      "label": "Whole Foods"
+    },
+    {
+      "id": "superstores",
+      "label": "Walmart / Target"
+    },
+    {
+      "id": "costco",
+      "label": "Costco (in store)",
+      "acceptedNetworks": {
+        "networks": [
+          "visa"
+        ],
+        "source": {
+          "url": "https://www.costco.com/f/-/member-privileges-conditions",
+          "checkedOn": "2026-12-24"
+        }
+      }
+    },
+    {
+      "id": "amazon",
+      "label": "Amazon"
+    },
+    {
+      "id": "gas",
+      "label": "Gas"
+    },
+    {
+      "id": "ev-charging",
+      "label": "EV charging"
+    },
+    {
+      "id": "flights",
+      "label": "Flights"
+    },
+    {
+      "id": "hotels",
+      "label": "Hotels"
+    },
+    {
+      "id": "rental-cars",
+      "label": "Rental car"
+    },
+    {
+      "id": "lyft",
+      "label": "Lyft"
+    },
+    {
+      "id": "uber",
+      "label": "Uber rides"
+    },
+    {
+      "id": "transit",
+      "label": "Transit"
+    },
+    {
+      "id": "streaming",
+      "label": "Streaming"
+    },
+    {
+      "id": "drugstores",
+      "label": "Drugstore"
+    },
+    {
+      "id": "utilities",
+      "label": "Utilities"
+    },
+    {
+      "id": "entertainment",
+      "label": "Movies / events"
+    },
+    {
+      "id": "home-improvement",
+      "label": "Home improvement"
+    },
+    {
+      "id": "department-stores",
+      "label": "Department store"
+    },
+    {
+      "id": "other",
+      "label": "Everything else"
+    }
+  ]
+}
