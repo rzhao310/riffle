@@ -32,7 +32,7 @@ card
   id              stable slug, never reused
   issuer, name, shortName, network
   fees[]          id, kind (annual | foreign), value, source
-  conditions[]    id, question, source
+  conditions[]    id, label, question, source
   rewards[]       id, categories[], rate, currency, channel (any | direct | portal),
                   exclusions[], cap { amount, period, group }?,
                   activation { opensOn?, deadline }?, when { conditionId: true | false }?,
@@ -101,9 +101,9 @@ The results will sometimes differ from the mockup. For example, the mockup keeps
 Three tabs, plus onboarding and settings. The list below says what each screen does. The chosen design direction decides how it looks.
 
 1. **Onboarding.** Enter email, enter code, choose cards, then answer only what those cards need: an anniversary month, or a condition such as Prime membership. Ends on Pick. No notification prompt here.
-2. **Pick** (home). Choose a purchase type and see the best card, its rate, the reason, a backup and hints. The best card must be readable at a glance while standing at checkout. Has an "I'm abroad" switch. Remembers the last choice and works offline.
+2. **Pick** (home). Choose a purchase type and see the best card, its rate, a backup and the most useful hint. A button opens every card ranked. The best card must be readable at a glance while standing at checkout. Has an "I'm abroad" switch. Remembers the last choice and works offline.
 3. **Credits.** Items grouped as ending soon, open and done. Tick, mute, or mark as enrolled or activated. Offers to turn on reminders after the first tick.
-4. **Cards.** The user's cards, with add, remove, and editing of the anniversary month and conditions. Card detail shows every term with its source link and checked date. Tips appear only when they apply to the cards held.
+4. **Cards.** The user's cards, with add, remove, and editing of the anniversary month and conditions. Card detail shows every term with its source link and checked date. General tips are left out of v1.
 5. **Settings.** Reminders on or off, time, time zone, devices, test notification, sign out, delete account.
 
 States to design: no cards, no open credits, offline, notifications blocked, app not installed, update available.
@@ -112,9 +112,16 @@ States to design: no cards, no open credits, offline, notifications blocked, app
 
 The UI is a new design. It doesn't reuse the mockup's colours, layout or styling.
 
-**Process:** build two or three clearly different directions for Pick, each with an app icon idea, running on sample data in `prototypes/`. You choose one on your phone. It then becomes the design for every screen, and the prototypes are deleted. No other screen is built before that choice.
+**Chosen direction: Flood.** Each card has its own colour. The answer fills the top of the screen with that colour and the card's name in very large condensed type. Controls and lists sit below on a plain background. Tapping a purchase type floods the new colour out from the finger.
 
-**Every direction must have:**
+**App icon:** fanned cards with one pulled up.
+
+**Across the app:**
+- **Pick:** the best card, one backup and one useful line. "All 5 ranked" opens a panel from the bottom with every card, its rate and notes, plus cards the store doesn't take.
+- **Credits:** the top shows how much is about to expire, in the colour of the card with the most to lose. Ticked rows stay in place until the user leaves, so nothing moves under a finger.
+- **Cards:** one colour band per card. Card detail uses the card's colour.
+
+**Every screen must have:**
 - the best card readable at a glance, at arm's length
 - light and dark modes
 - tap targets of at least 44 × 44 px, and visible focus
@@ -152,16 +159,15 @@ Each phase is one or more pull requests, tested before opening and merged by you
 **Done when** every term has an official source and checked date, and tests cover quarter ends, leap years, time zones, caps, activation windows, conditions (yes, no and unanswered), point values and foreign fees.
 
 ### Phase 2: Accounts and Pick
-- Design directions for Pick, then the chosen design's colours, type, components and app icon.
+- Done early: the design, app icon, and the Pick, Credits, Cards, setup and Settings screens. They save to the device through `src/store/`.
 - Custom domain on Vercel, and an email provider sending from it with SPF, DKIM and DMARC set up. You choose the domain and provider and create the accounts.
-- Supabase migrations, row-level security, email-code sign-in, onboarding.
-- Pick and Cards screens.
+- Supabase migrations, row-level security, email-code sign-in.
+- Move `src/store/` to Supabase, and copy anything already saved on the device into the new account.
 
 **Done when** sign-in codes arrive from our domain in Gmail and iCloud inboxes, a new user can sign in, choose cards and get an answer, and tests prove one user can't read or change another's rows.
 
 ### Phase 3: Credits and install
-- Credits screen with used/not used checkboxes that store the amount, enrollment, activation and muting.
-- Manifest, icons, service worker, offline Pick, update prompt.
+- Service worker, offline Pick, update prompt. The manifest and icons are already in place.
 
 **Done when** ticks sync across two devices, a new period shows as open without a job, and the app installs on iPhone and Android.
 

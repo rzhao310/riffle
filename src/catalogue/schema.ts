@@ -85,7 +85,13 @@ const cardSchema = z.strictObject({
   /** A fee we couldn't confirm is left out, not guessed. */
   fees: z.array(feeSchema),
   conditions: z.array(
-    z.strictObject({ id: conditionId, question: z.string().min(1), source: sourceSchema }),
+    z.strictObject({
+      id: conditionId,
+      /** Reads after "With" or "Without". */
+      label: z.string().min(1),
+      question: z.string().min(1),
+      source: sourceSchema,
+    }),
   ),
   rewards: z.array(rewardSchema).min(1),
   credits: z.array(creditSchema),
