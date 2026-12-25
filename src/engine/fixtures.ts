@@ -19,6 +19,7 @@ const card = (id: string, rewards: Reward[], extra: Partial<Card> = {}): Card =>
   id,
   issuer: 'Chase',
   name: id,
+  shortName: id,
   network: 'visa',
   fees: [{ id: `${id}-foreign`, kind: 'foreign', percent: 0, source }],
   conditions: [],
@@ -114,7 +115,7 @@ export const testCatalogue: Catalogue = {
         reward('member-shop-no', 5, { categories: ['shop'], when: { is_member: false } }),
         reward('member-base', 1),
       ],
-      { conditions: [{ id: 'is_member', question: 'Are you a member?', source }] },
+      { conditions: [{ id: 'is_member', label: 'membership', question: 'Are you a member?', source }] },
     ),
     card('covered', [reward('covered-base', 2)], {
       benefits: [

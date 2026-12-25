@@ -4,7 +4,7 @@ Riffle is an installable web app that answers "which of my cards should I use fo
 
 Stack: React, Vite, TypeScript, Supabase (auth and Postgres), Vercel (hosting and one server function).
 
-This file contains no card terms. They live only in `cards.json`. The terms in `reference.html` are leads to verify, not a source to copy.
+This file contains no card terms. They live only in `cards.json`. The terms in `reference.html` are leads to verify, not a source to copy. Its look and layout aren't a guide either.
 
 ## Scope of v1
 
@@ -20,6 +20,7 @@ This file contains no card terms. They live only in `cards.json`. The terms in `
 | Best card | Calculated from the terms | The mockup hand-writes each answer for one fixed set of five cards. That can't work when users pick their own. |
 | Sign-in | Emailed 6-digit code | On iPhone, a magic link opens in the browser, which doesn't share its session with the installed app. |
 | Reminder sender | Vercel function, called hourly by Supabase `pg_cron` | The function reuses the app's TypeScript and `cards.json`. Hourly runs respect time zones; Vercel's free plan limits its own cron to daily. |
+| Native app | Wrap with Capacitor after launch | One codebase. v1 respects iPhone safe areas and keeps push behind one interface, so native push can replace web push. |
 | Free text | No free-text fields for cards | Nobody can paste in a card number. |
 
 ## Data model
@@ -29,9 +30,9 @@ This file contains no card terms. They live only in `cards.json`. The terms in `
 ```
 card
   id              stable slug, never reused
-  issuer, name, network
+  issuer, name, shortName, network
   fees[]          id, kind (annual | foreign), value, source
-  conditions[]    id, question, source
+  conditions[]    id, label, question, source
   rewards[]       id, categories[], rate, currency, channel (any | direct | portal),
                   exclusions[], cap { amount, period, group }?,
                   activation { opensOn?, deadline }?, when { conditionId: true | false }?,
@@ -61,7 +62,7 @@ cadence           monthly | quarterly | semiannual | annual | anniversary | once
 | `user_cards` | `id`, `user_id`, `card_id`, `anniversary_month?`, `conditions` | Unique on `user_id, card_id`. The month is needed only for anniversary credits. `conditions` is JSON mapping condition IDs to true or false, e.g. `{ "prime_member": true }`. |
 | `completions` | `user_id`, `user_card_id`, `item_id`, `kind`, `period_key`, `amount_used?`, `done_at` | One row per tick; unticking deletes it. `kind` is `used`, `enrolled`, `activated` or `cap_reached`. Unique on card, item, kind and period. `amount_used` is in cents and set only for `used`. |
 | `muted_items` | `user_id`, `user_card_id`, `item_id` | Credits the user doesn't care about. |
-| `push_subscriptions` | `id`, `user_id`, `endpoint`, `p256dh`, `auth`, `last_success_at` | One row per device. `endpoint` is unique. |
+| `push_devices` | `id`, `user_id`, `platform`, `address`, `keys?`, `last_success_at` | One row per device. `platform` is `web` in v1, later `ios` or `android`. `address` is the web push endpoint or the native token, and is unique. `keys` holds the web push keys. |
 | `reminder_log` | `user_id`, `user_card_id`, `item_id`, `period_key`, `reminder_key`, `sent_at` | Unique on everything but `sent_at`, so a retry can't send twice. `reminder_key` names the step, e.g. `opens` or `1d`. Server access only. |
 
 - Row-level security is on for every table: users reach only their own rows, and `reminder_log` has no client access.
@@ -97,19 +98,44 @@ The results will sometimes differ from the mockup. For example, the mockup keeps
 
 ## Screens
 
-Three tabs, as in the mockup, plus onboarding and settings.
+Three tabs, plus onboarding and settings. The list below says what each screen does. The chosen design direction decides how it looks.
 
 1. **Onboarding.** Enter email, enter code, choose cards, then answer only what those cards need: an anniversary month, or a condition such as Prime membership. Ends on Pick. No notification prompt here.
-2. **Pick** (home). Purchase types in a grid, with the answer at the top: card, rate, reason, backup and hints. An "I'm abroad" switch replaces the mockup's "Abroad" category. Remembers the last choice and works offline.
-3. **Credits** (the mockup's "Reminders"). Items grouped as ending soon, open and done. Tick, mute, or mark as enrolled or activated. Offers to turn on reminders after the first tick.
-4. **Cards** (the mockup's "Cards & tips"). The user's cards, with add, remove, and editing of the anniversary month and conditions. Card detail shows every term with its source link and checked date. Tips appear only when they apply to the cards held.
+2. **Pick** (home). Choose a purchase type and see the best card, its rate, a backup and the most useful hint. A button opens every card ranked. The best card must be readable at a glance while standing at checkout. Has an "I'm abroad" switch. Remembers the last choice and works offline.
+3. **Credits.** Items grouped as ending soon, open and done. Tick, mute, or mark as enrolled or activated. Offers to turn on reminders after the first tick.
+4. **Cards.** The user's cards, with add, remove, and editing of the anniversary month and conditions. Card detail shows every term with its source link and checked date. General tips are left out of v1.
 5. **Settings.** Reminders on or off, time, time zone, devices, test notification, sign out, delete account.
 
 States to design: no cards, no open credits, offline, notifications blocked, app not installed, update available.
 
-Keep from the mockup: light and dark colours, large tap targets, visible focus, live-region answer, reduced motion.
+## Design
+
+The UI is a new design. It doesn't reuse the mockup's colours, layout or styling.
+
+**Chosen direction: Flood.** Each card has its own colour. The answer fills the top of the screen with that colour and the card's name in very large condensed type. Controls and lists sit below on a plain background. Tapping a purchase type floods the new colour out from the finger.
+
+**App icon:** fanned cards with one pulled up.
+
+**Across the app:**
+- **Pick:** the best card, one backup and one useful line. "All 5 ranked" opens a panel from the bottom with every card, its rate and notes, plus cards the store doesn't take.
+- **Credits:** the top shows how much is about to expire, in the colour of the card with the most to lose. Ticked rows stay in place until the user leaves, so nothing moves under a finger.
+- **Cards:** one colour band per card. Card detail uses the card's colour.
+
+**Every screen must have:**
+- the best card readable at a glance, at arm's length
+- light and dark modes
+- tap targets of at least 44 × 44 px, and visible focus
+- a live region that announces the answer once the user settles on a purchase type
+- reduced motion: fades instead of movement
+- text that scales with the user's text size
+- layouts that respect iPhone safe areas on all sides
+- all card data from `cards.json`, with no bank logos or card art. Colours that identify a card are our own.
+- motion only where it explains a change, under 300 ms and interruptible
 
 ## Push reminders
+
+- **Kept separate:** screens use one small interface in `src/notifications/` (status, turn on, turn off). Web push is its only implementation in v1, and its service worker code stays in its own file. A Capacitor version can replace it without changing any screen.
+- **Same on the server:** the reminder function decides what to send, then passes it to a sender chosen by the device's `platform`.
 
 - **iPhone and iPad:** web push works only after the app is added to the Home Screen (iOS 16.4 or later). There, Settings shows install steps before the permission button.
 - **Permission:** requested only when the user taps "Turn on reminders".
@@ -118,7 +144,7 @@ Keep from the mockup: light and dark colours, large tap targets, visible focus, 
 - **Stopping:** ticking an item as used, enrolled or activated, or muting it, stops its remaining reminders.
 - **Volume:** at most one notification per user per day, combining everything due. Tapping it opens Credits.
 - **Sending:** the hourly job calls the function with a shared secret. It finds users whose local hour matches, claims rows in `reminder_log`, then sends. If every device fails, it releases the claim so a later run can retry.
-- **Cleanup:** subscriptions the push service reports as gone (404 or 410) are deleted.
+- **Cleanup:** devices the push service reports as gone (404 or 410) are deleted.
 - **Fallback:** Google Calendar links, as in the mockup, for anyone who can't or won't allow push.
 
 ## Phases
@@ -133,20 +159,20 @@ Each phase is one or more pull requests, tested before opening and merged by you
 **Done when** every term has an official source and checked date, and tests cover quarter ends, leap years, time zones, caps, activation windows, conditions (yes, no and unanswered), point values and foreign fees.
 
 ### Phase 2: Accounts and Pick
+- Done early: the design, app icon, and the Pick, Credits, Cards, setup and Settings screens. They save to the device through `src/store/`.
 - Custom domain on Vercel, and an email provider sending from it with SPF, DKIM and DMARC set up. You choose the domain and provider and create the accounts.
-- Supabase migrations, row-level security, email-code sign-in, onboarding.
-- Pick and Cards screens.
+- Supabase migrations, row-level security, email-code sign-in.
+- Move `src/store/` to Supabase, and copy anything already saved on the device into the new account.
 
 **Done when** sign-in codes arrive from our domain in Gmail and iCloud inboxes, a new user can sign in, choose cards and get an answer, and tests prove one user can't read or change another's rows.
 
 ### Phase 3: Credits and install
-- Credits screen with used/not used checkboxes that store the amount, enrollment, activation and muting.
-- Manifest, icons, service worker, offline Pick, update prompt.
+- Service worker, offline Pick, update prompt. The manifest and icons are already in place.
 
 **Done when** ticks sync across two devices, a new period shows as open without a job, and the app installs on iPhone and Android.
 
 ### Phase 4: Push
-- Subscriptions, reminder function, hourly job, Settings screen, calendar fallback.
+- Notification interface with its web version, device registration, reminder function, hourly job, Settings screen, calendar fallback.
 
 **Done when** real iPhone and Android devices each get one correct reminder at the chosen hour, tests show activation follow-ups stop once activated, and running the job twice sends nothing extra.
 
@@ -154,6 +180,9 @@ Each phase is one or more pull requests, tested before opening and merged by you
 - Accessibility pass, error monitoring without personal data, privacy page, account deletion check.
 
 **Done when** a few real users have gone a full month-end with correct reminders.
+
+### After launch: native app
+- Wrap the app with Capacitor and add native push for iOS and Android. This needs Apple and Google developer accounts.
 
 ## Keeping terms current
 
